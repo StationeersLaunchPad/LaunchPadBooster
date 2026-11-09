@@ -45,7 +45,7 @@ internal partial class ModNetworking
     for (var i = 0; i < NetworkBase.Clients.Count; i++)
     {
       var client = NetworkBase.Clients[i];
-      if (client.state is ClientState.Disconnected || client.connectionId == excludeConnectionId)
+      if (client.state is ClientState.Disconnected or ClientState.Queued || client.connectionId == excludeConnectionId)
         continue;
       sendAllList.Add(GetConnection(client.connectionId));
     }
