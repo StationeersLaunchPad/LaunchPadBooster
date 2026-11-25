@@ -199,12 +199,6 @@ internal partial class ModNetworking
       }
     }
 
-    [HarmonyPatch(typeof(FragmentHandler), "WriteStateImmediate"), HarmonyPrefix]
-    static void FragmentHandler_WriteStateImmediate_Prefix(RocketBinaryWriter writer)
-    {
-      WriteUpdatePrefix(writer);
-    }
-
     [HarmonyPatch(typeof(SharedDLCManager), nameof(SharedDLCManager.SerializeDeltaState)), HarmonyPostfix]
     static void SharedDLCManager_SerializeDeltaState_Postfix(RocketBinaryWriter writer)
     {

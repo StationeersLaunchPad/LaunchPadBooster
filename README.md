@@ -57,6 +57,8 @@ MOD.AddSaveDataType<MyCustomSaveData>();
 
 ### Network Messages
 
+Booster already carries a few hooks for networking changes a future game update may bring. On the current game they do nothing, and mods don't have to do anything about them.
+
 To add custom network messages, implement the `INetworkMessage` or `INetworkRPC` interface.
 ```cs
 public class MyCustomMessage : INetworkMessage

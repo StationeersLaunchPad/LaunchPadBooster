@@ -45,6 +45,8 @@ internal partial class ModNetworking
     if (data.Length < 8)
       throw new InvalidOperationException($"{data.Length}");
     DEBUG?.Invoke($"sending {data.Length}b packet #{new SpanIO(data).ReadUInt64():X} to {connectionID} {connectionMethod}");
+    if (GameJoinReplay.Target is { } joiner && joiner.connectionId == connectionID && GameJoinReplay.Hold(joiner, data))
+      return;
     NetworkManager.SendNetworkDataDirect(connectionID, connectionMethod, BoosterNetworkChannel, data);
   }
 
