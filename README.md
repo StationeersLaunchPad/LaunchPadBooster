@@ -57,6 +57,8 @@ MOD.AddSaveDataType<MyCustomSaveData>();
 
 ### Network Messages
 
+Booster already carries a few hooks for networking changes a future game update may bring. On the current game they do nothing, and mods don't have to do anything about them.
+
 To add custom network messages, implement the `INetworkMessage` or `INetworkRPC` interface.
 ```cs
 public class MyCustomMessage : INetworkMessage
@@ -105,7 +107,13 @@ If your mod adds prefabs or network messages, it will automatically be marked as
 MOD.Networking.Required = true;
 ```
 
-On connection, the client and server will check that the required mods are present and compatible. The default check requires the version strings to match exactly. Mods can provide a custom version check by implementing the `IVersionValidator` interface.
+On connection, the client and server will check that the required mods are present and compatible. The default check requires the version strings to match exactly. Booster has rules that allow more:
+```cs
+MOD.Networking.VersionValidator = VersionValidators.SameMinor(MOD); // 1.2.0 joins 1.2.5, not 1.3.0
+MOD.Networking.VersionValidator = VersionValidators.SameMajor(MOD); // 1.2.0 joins 1.4.0, not 2.0.0
+```
+
+Mods can also provide a custom version check by implementing the `IVersionValidator` interface.
 ```cs
 public class MyMod : MonoBehaviour, IVersionValidator
 {
